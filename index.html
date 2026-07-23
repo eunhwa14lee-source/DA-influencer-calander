@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>August 2026 Content Calendar</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #f0f2f5;
+    color: #333;
+  }
+
+  .calendar-wrapper {
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: #fff;
+    padding: 22px 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .calendar-title-area h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #1a1a1a;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .calendar-title-area p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #888;
+  }
+
+  /* ── Summary Dashboard ── */
+  .summary-dashboard {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .summary-card {
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 90px;
+  }
+  .summary-card.total  { background: #e8f0fe; border: 1px solid #d2e3fc; }
+  .summary-card.yt     { background: #ffebee; border: 1px solid #ffcdd2; }
+  .summary-card.ig     { background: #ede7f6; border: 1px solid #d1c4e9; }
+  .summary-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+  .summary-value { font-size: 20px; font-weight: 800; }
+  .summary-card.total .summary-value { color: #1a73e8; }
+  .summary-card.yt    .summary-value { color: #c62828; }
+  .summary-card.ig    .summary-value { color: #6a1b9a; }
+
+  /* ── Toolbar ── */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .toolbar-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-add-yt { background: #ffebee; color: #c62828; }
+  .btn-add-yt:hover { background: #ffcdd2; }
+  .btn-add-ig { background: #ede7f6; color: #6a1b9a; }
+  .btn-add-ig:hover { background: #d1c4e9; }
+  .toolbar-info {
+    margin-left: auto;
+    font-size: 12px;
+    color: #aaa;
+    align-self: center;
+  }
+
+  /* ── Calendar Grid ── */
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    background: #fff;
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+
+  .day-name {
+    text-align: center;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 10px 0;
+    color: #666;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+  .day-name.sunday   { color: #e53935; }
+  .day-name.saturday { color: #1e88e5; }
+
+  /* ── Day Cells ── */
+  .calendar-day {
+    background: #fff;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    min-height: 130px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .calendar-day:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.08); border-color: #ddd; }
+  .calendar-day.drag-over {
+    border-color: #1a73e8;
+    background: #f0f7ff;
+    box-shadow: 0 0 0 3px rgba(26,115,232,0.15);
+  }
+  .calendar-day.empty-day {
+    background: #f8f9fa;
+    border-color: #f1f3f5;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .calendar-day.past-day { background: #fafafa; }
+  .calendar-day.today { border-color: #1a73e8; }
+
+  .day-num-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .day-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: #555;
+  }
+  .calendar-day.sunday  .day-num { color: #e53935; }
+  .calendar-day.saturday .day-num { color: #1e88e5; }
+  .today-badge {
+    background: #1a73e8;
+    color: #fff;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  /* Add item button inside cell */
+  .add-item-btn {
+    width: 100%;
+    margin-top: auto;
+    padding: 4px;
+    border: 1.5px dashed #ddd;
+    border-radius: 6px;
+    background: transparent;
+    color: #bbb;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+  .add-item-btn:hover { border-color: #aaa; color: #888; background: #f5f5f5; }
+
+  /* ── Schedule Items ── */
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-grow: 1;
+  }
+  .schedule-item {
+    padding: 5px 7px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: grab;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .schedule-item:active { cursor: grabbing; opacity: 0.8; }
+  .schedule-item.dragging { opacity: 0.4; }
+
+  .schedule-item.yt-item {
+    background: #ffebee;
+    border-left: 3px solid #ef5350;
+    color: #b71c1c;
+  }
+  .schedule-item.ig-item {
+    background: #ede7f6;
+    border-left: 3px solid #7c3aed;
+    color: #4a1272;
+  }
+
+  /* Completed state */
+  .schedule-item.completed {
+    opacity: 0.65;
+    filter: grayscale(30%);
+  }
+  .schedule-item.completed .content-title {
+    text-decoration: line-through;
+    opacity: 0.7;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 9px;
+    margin-bottom: 1px;
+  }
+  .platform-badge {
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .yt-item .platform-badge { background: #ef5350; color: #fff; }
+  .ig-item .platform-badge { background: #7c3aed; color: #fff; }
+  .pub-time { color: #999; font-size: 9px; }
+  .content-title { font-weight: 600; word-break: break-word; font-size: 10.5px; }
+
+  /* Item action row */
+  .item-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 3px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .schedule-item:hover .item-actions { opacity: 1; }
+  .item-action-btn {
+    border: none;
+    background: rgba(0,0,0,0.08);
+    border-radius: 3px;
+    padding: 2px 5px;
+    font-size: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    color: inherit;
+    transition: background 0.1s;
+  }
+  .item-action-btn:hover { background: rgba(0,0,0,0.15); }
+  .item-action-btn.delete-btn { color: #c62828; }
+
+  /* ── Completion Button ── */
+  .complete-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+  .complete-btn.pending {
+    background: rgba(52, 199, 89, 0.2);
+    color: rgba(52, 199, 89, 0.8);
+    border: 1.5px solid rgba(52, 199, 89, 0.4);
+  }
+  .complete-btn.pending:hover { background: rgba(52, 199, 89, 0.4); }
+  .complete-btn.done {
+    background: #22c55e;
+    color: #fff;
+    border: 1.5px solid #16a34a;
+    box-shadow: 0 1px 4px rgba(34,197,94,0.4);
+  }
+
+  /* ── Modal (Edit / Add) ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+  }
+  .modal-overlay.hidden { display: none; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    width: 360px;
+    max-width: 95vw;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .modal h2 { margin: 0 0 20px; font-size: 18px; font-weight: 800; color: #1a1a1a; }
+  .modal label { display: block; font-size: 12px; font-weight: 700; color: #555; margin-bottom: 6px; margin-top: 14px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .modal input, .modal select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #ddd;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+    font-family: inherit;
+  }
+  .modal input:focus, .modal select:focus { border-color: #1a73e8; }
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    justify-content: flex-end;
+  }
+  .modal-btn {
+    padding: 9px 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .modal-btn.cancel { background: #f1f3f5; color: #555; }
+  .modal-btn.cancel:hover { background: #e9ecef; }
+  .modal-btn.save { background: #1a73e8; color: #fff; }
+  .modal-btn.save:hover { background: #1557b0; }
+  .modal-btn.delete-red { background: #ffebee; color: #c62828; }
+  .modal-btn.delete-red:hover { background: #ffcdd2; }
+
+  /* ── Drag ghost ── */
+  .drag-ghost {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.9;
+    transform: rotate(3deg) scale(1.05);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    padding: 5px 7px;
+    font-size: 10.5px;
+    font-weight: 600;
+    max-width: 160px;
+  }
+</style>
+</head>
+<body>
+
+<div class="calendar-wrapper">
+
+  <!-- Header -->
+  <div class="calendar-header">
+    <div class="calendar-title-area">
+      <h1>August 2026 Content Publishing Calendar</h1>
+      <p>YouTube (YT) &amp; Instagram (IG) DA Influencer Publishing Schedule (KST)</p>
+    </div>
+    <div class="summary-dashboard">
+      <div class="summary-card total">
+        <div class="summary-label">Remaining</div>
+        <div class="summary-value" id="count-total">–</div>
+      </div>
+      <div class="summary-card yt">
+        <div class="summary-label">YouTube</div>
+        <div class="summary-value" id="count-yt">–</div>
+      </div>
+      <div class="summary-card ig">
+        <div class="summary-label">Instagram</div>
+        <div class="summary-value" id="count-ig">–</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Grid -->
+  <div class="calendar-grid" id="calendarGrid">
+    <!-- Day headers -->
+    <div class="day-name sunday">SUN</div>
+    <div class="day-name">MON</div>
+    <div class="day-name">TUE</div>
+    <div class="day-name">WED</div>
+    <div class="day-name">THU</div>
+    <div class="day-name">FRI</div>
+    <div class="day-name saturday">SAT</div>
+  </div>
+
+</div>
+
+<!-- Edit/Add Modal -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal">
+    <h2 id="modalTitle">컨텐츠 수정</h2>
+    <label>플랫폼</label>
+    <select id="modalPlatform">
+      <option value="yt">YouTube (YT)</option>
+      <option value="ig">Instagram (IG)</option>
+    </select>
+    <label>제목</label>
+    <input type="text" id="modalContent" placeholder="컨텐츠 제목" />
+    <label>발행 시간</label>
+    <input type="text" id="modalTime" placeholder="예: 09:00 AM" />
+    <div class="modal-actions">
+      <button class="modal-btn delete-red hidden" id="modalDelete">삭제</button>
+      <button class="modal-btn cancel" id="modalCancel">취소</button>
+      <button class="modal-btn save" id="modalSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Data ──────────────────────────────────────────────────────────────
+// Each item: { id, platform:'yt'|'ig', content, time, completed }
+let calendarData = {};
+let idCounter = 1;
+
+const TODAY = new Date(2026, 6, 23); // July 23, 2026 — current date
+const MONTH = 7; // August = month index 7
+
+function makeId() { return 'item-' + (idCounter++); }
+
+function initData() {
+  const raw = [
+    { day: 7,  platform:'yt', content:'Macie 3',       time:'09:00 AM' },
+    { day: 7,  platform:'ig', content:'Solsnack 1',    time:'09:00 AM' },
+    { day: 7,  platform:'ig', content:'TBD',            time:'10:00 AM' },
+    { day: 8,  platform:'ig', content:'Macie 3',        time:'10:00 AM' },
+    { day: 9,  platform:'ig', content:'Teds 1',         time:'09:00 AM' },
+    { day: 11, platform:'ig', content:'Shawniece 1',    time:'09:00 AM' },
+    { day: 12, platform:'ig', content:'Madison 2',      time:'09:00 AM' },
+    { day: 13, platform:'yt', content:'TBD',            time:'09:00 AM' },
+    { day: 13, platform:'ig', content:'Solsnack 2',     time:'09:00 AM' },
+    { day: 14, platform:'ig', content:'TBD',            time:'09:00 AM' },
+    { day: 17, platform:'yt', content:'Drew Pow 3',     time:'09:00 AM' },
+    { day: 17, platform:'ig', content:'Maddie 1',       time:'09:00 AM' },
+    { day: 19, platform:'ig', content:'SimplyMorgan 1', time:'09:00 AM' },
+    { day: 19, platform:'ig', content:'Shawniece 2',    time:'09:00 AM' },
+    { day: 20, platform:'yt', content:'Drew Pow 4',     time:'09:00 AM' },
+    { day: 21, platform:'ig', content:'Sophia 1',       time:'09:00 AM' },
+    { day: 21, platform:'ig', content:'TBD',            time:'10:00 AM' },
+    { day: 24, platform:'ig', content:'Camille 1',      time:'09:00 AM' },
+    { day: 26, platform:'ig', content:'SimplyMorgan 2', time:'09:00 AM' },
+    { day: 27, platform:'ig', content:'Shawniece 3',    time:'09:00 AM' },
+    { day: 28, platform:'ig', content:'Maddie 2',       time:'09:00 AM' },
+    { day: 28, platform:'ig', content:'TBD',            time:'10:00 AM' },
+    { day: 31, platform:'ig', content:'Camille 2',      time:'09:00 AM' },
+    { day: 31, platform:'ig', content:'TBD',            time:'10:00 AM' },
+  ];
+
+  raw.forEach(r => {
+    if (!calendarData[r.day]) calendarData[r.day] = [];
+    calendarData[r.day].push({ id: makeId(), platform: r.platform, content: r.content, time: r.time, completed: false });
+  });
+}
+
+// ── Build Calendar ────────────────────────────────────────────────────
+function buildCalendar() {
+  const grid = document.getElementById('calendarGrid');
+  // Remove old day cells (keep 7 headers)
+  const existing = grid.querySelectorAll('.calendar-day');
+  existing.forEach(e => e.remove());
+
+  // Aug 2026 starts on Saturday (index 6)
+  const firstDayIndex = 6; // Saturday
+  const daysInMonth = 31;
+
+  // Empty cells before day 1
+  for (let i = 0; i < firstDayIndex; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'calendar-day empty-day';
+    grid.appendChild(empty);
+  }
+
+  // Day cells
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayIndex = (firstDayIndex + d - 1) % 7; // 0=Sun,6=Sat
+    const dayDate = new Date(2026, MONTH, d);
+    const isPast = dayDate < new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+    const isToday = dayDate.toDateString() === TODAY.toDateString();
+
+    const cell = document.createElement('div');
+    cell.className = 'calendar-day';
+    cell.dataset.day = d;
+    if (dayIndex === 0) cell.classList.add('sunday');
+    if (dayIndex === 6) cell.classList.add('saturday');
+    if (isPast) cell.classList.add('past-day');
+    if (isToday) cell.classList.add('today');
+
+    // Day number
+    const numBox = document.createElement('div');
+    numBox.className = 'day-num-box';
+    if (isToday) {
+      numBox.innerHTML = `<span class="today-badge">${d}</span>`;
+    } else {
+      numBox.innerHTML = `<span class="day-num">${d}</span>`;
+    }
+    cell.appendChild(numBox);
+
+    // Item list
+    const itemList = document.createElement('div');
+    itemList.className = 'item-list';
+    itemList.dataset.day = d;
+    cell.appendChild(itemList);
+
+    // Add button
+    const addBtn = document.createElement('button');
+    addBtn.className = 'add-item-btn';
+    addBtn.textContent = '+';
+    addBtn.title = '컨텐츠 추가';
+    addBtn.addEventListener('click', () => openModal(null, d));
+    cell.appendChild(addBtn);
+
+    // Drag-over events
+    cell.addEventListener('dragover', onDragOver);
+    cell.addEventListener('dragleave', onDragLeave);
+    cell.addEventListener('drop', onDrop);
+
+    grid.appendChild(cell);
+    renderDayItems(d);
+  }
+
+  // Trailing empties
+  const totalCells = firstDayIndex + daysInMonth;
+  const rem = totalCells % 7;
+  if (rem !== 0) {
+    for (let i = 0; i < (7 - rem); i++) {
+      const empty = document.createElement('div');
+      empty.className = 'calendar-day empty-day';
+      grid.appendChild(empty);
+    }
+  }
+
+  updateCounts();
+}
+
+function renderDayItems(day) {
+  const itemList = document.querySelector(`.item-list[data-day="${day}"]`);
+  if (!itemList) return;
+  itemList.innerHTML = '';
+
+  const dayDate = new Date(2026, MONTH, day);
+  const isPast = dayDate < new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+  const items = calendarData[day] || [];
+
+  items.forEach(item => {
+    const el = document.createElement('div');
+    el.className = `schedule-item ${item.platform === 'yt' ? 'yt-item' : 'ig-item'}${item.completed ? ' completed' : ''}`;
+    el.draggable = true;
+    el.dataset.id = item.id;
+    el.dataset.day = day;
+
+    const badgeLabel = item.platform === 'yt' ? 'YT' : 'IG';
+
+    el.innerHTML = `
+      <div class="meta-row">
+        <span class="platform-badge">${badgeLabel}</span>
+        <span class="pub-time">${item.time}</span>
+      </div>
+      <div class="content-title">${item.content}</div>
+      <div class="item-actions">
+        <button class="item-action-btn edit-btn">✏️ 수정</button>
+        <button class="item-action-btn delete-btn">🗑</button>
+      </div>
+    `;
+
+    // Completion button (only for past/today items)
+    if (isPast) {
+      const btn = document.createElement('button');
+      btn.className = `complete-btn ${item.completed ? 'done' : 'pending'}`;
+      btn.title = item.completed ? '완료됨 (클릭하여 취소)' : '완료 표시';
+      btn.innerHTML = '✓';
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        item.completed = !item.completed;
+        renderDayItems(day);
+        updateCounts();
+      });
+      el.appendChild(btn);
+    }
+
+    // Edit button
+    el.querySelector('.edit-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(item, day);
+    });
+
+    // Delete button
+    el.querySelector('.delete-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteItem(item.id, day);
+    });
+
+    // Drag events
+    el.addEventListener('dragstart', onDragStart);
+    el.addEventListener('dragend', onDragEnd);
+
+    itemList.appendChild(el);
+  });
+}
+
+// ── Counts ────────────────────────────────────────────────────────────
+function updateCounts() {
+  let totalRemaining = 0, ytRemaining = 0, igRemaining = 0;
+  Object.values(calendarData).forEach(items => {
+    items.forEach(item => {
+      if (!item.completed) {
+        totalRemaining++;
+        if (item.platform === 'yt') ytRemaining++;
+        else igRemaining++;
+      }
+    });
+  });
+  document.getElementById('count-total').textContent = totalRemaining;
+  document.getElementById('count-yt').textContent = ytRemaining;
+  document.getElementById('count-ig').textContent = igRemaining;
+}
+
+// ── Modal ─────────────────────────────────────────────────────────────
+let modalMode = null; // 'edit' | 'add'
+let modalItem = null;
+let modalDay = null;
+
+function openModal(item, day) {
+  modalDay = day;
+  const overlay = document.getElementById('modalOverlay');
+  overlay.classList.remove('hidden');
+
+  if (item) {
+    modalMode = 'edit';
+    modalItem = item;
+    document.getElementById('modalTitle').textContent = '컨텐츠 수정';
+    document.getElementById('modalPlatform').value = item.platform;
+    document.getElementById('modalContent').value = item.content;
+    document.getElementById('modalTime').value = item.time;
+    document.getElementById('modalDelete').classList.remove('hidden');
+  } else {
+    modalMode = 'add';
+    modalItem = null;
+    document.getElementById('modalTitle').textContent = '컨텐츠 추가';
+    document.getElementById('modalPlatform').value = 'ig';
+    document.getElementById('modalContent').value = '';
+    document.getElementById('modalTime').value = '09:00 AM';
+    document.getElementById('modalDelete').classList.add('hidden');
+  }
+  document.getElementById('modalContent').focus();
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.add('hidden');
+}
+
+document.getElementById('modalCancel').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+document.getElementById('modalSave').addEventListener('click', () => {
+  const platform = document.getElementById('modalPlatform').value;
+  const content  = document.getElementById('modalContent').value.trim() || 'TBD';
+  const time     = document.getElementById('modalTime').value.trim() || '09:00 AM';
+
+  if (modalMode === 'edit' && modalItem) {
+    modalItem.platform = platform;
+    modalItem.content  = content;
+    modalItem.time     = time;
+    renderDayItems(modalDay);
+    updateCounts();
+  } else if (modalMode === 'add') {
+    if (!calendarData[modalDay]) calendarData[modalDay] = [];
+    calendarData[modalDay].push({ id: makeId(), platform, content, time, completed: false });
+    renderDayItems(modalDay);
+    updateCounts();
+  }
+  closeModal();
+});
+
+document.getElementById('modalDelete').addEventListener('click', () => {
+  if (modalItem) {
+    deleteItem(modalItem.id, modalDay);
+    closeModal();
+  }
+});
+
+// Enter to save
+document.getElementById('modalContent').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('modalSave').click();
+});
+
+function deleteItem(id, day) {
+  if (!calendarData[day]) return;
+  calendarData[day] = calendarData[day].filter(i => i.id !== id);
+  renderDayItems(day);
+  updateCounts();
+}
+
+// ── Drag & Drop ───────────────────────────────────────────────────────
+let draggingId = null;
+let draggingFromDay = null;
+let ghostEl = null;
+
+function onDragStart(e) {
+  draggingId = e.currentTarget.dataset.id;
+  draggingFromDay = parseInt(e.currentTarget.dataset.day);
+  e.currentTarget.classList.add('dragging');
+
+  // Create ghost
+  const item = findItem(draggingId);
+  if (item) {
+    ghostEl = document.createElement('div');
+    ghostEl.className = `drag-ghost ${item.platform === 'yt' ? 'yt-item' : 'ig-item'}`;
+    ghostEl.textContent = item.content;
+    document.body.appendChild(ghostEl);
+    e.dataTransfer.setDragImage(new Image(), 0, 0);
+  }
+  e.dataTransfer.effectAllowed = 'move';
+}
+
+function onDragEnd(e) {
+  e.currentTarget.classList.remove('dragging');
+  document.querySelectorAll('.calendar-day').forEach(c => c.classList.remove('drag-over'));
+  if (ghostEl) { ghostEl.remove(); ghostEl = null; }
+}
+
+document.addEventListener('dragover', (e) => {
+  if (ghostEl) {
+    ghostEl.style.left = (e.clientX + 12) + 'px';
+    ghostEl.style.top  = (e.clientY + 12) + 'px';
+  }
+});
+
+function onDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  const cell = e.currentTarget;
+  if (!cell.classList.contains('empty-day')) {
+    cell.classList.add('drag-over');
+  }
+}
+
+function onDragLeave(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+
+function onDrop(e) {
+  e.preventDefault();
+  const cell = e.currentTarget;
+  cell.classList.remove('drag-over');
+  const targetDay = parseInt(cell.dataset.day);
+  if (!draggingId || !targetDay || targetDay === draggingFromDay) return;
+
+  const item = findItem(draggingId);
+  if (!item) return;
+
+  // Move item
+  calendarData[draggingFromDay] = (calendarData[draggingFromDay] || []).filter(i => i.id !== draggingId);
+  if (!calendarData[targetDay]) calendarData[targetDay] = [];
+  calendarData[targetDay].push(item);
+
+  // Update completed status: if moved to future, mark as not completed
+  const targetDate = new Date(2026, MONTH, targetDay);
+  const todayDate  = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+  if (targetDate > todayDate) item.completed = false;
+
+  renderDayItems(draggingFromDay);
+  renderDayItems(targetDay);
+  updateCounts();
+
+  draggingId = null;
+  draggingFromDay = null;
+}
+
+function findItem(id) {
+  for (const items of Object.values(calendarData)) {
+    const found = items.find(i => i.id === id);
+    if (found) return found;
+  }
+  return null;
+}
+
+// ── Init ──────────────────────────────────────────────────────────────
+initData();
+buildCalendar();
+</script>
+</body>
+</html>
