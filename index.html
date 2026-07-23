@@ -15,20 +15,18 @@
   }
   .calendar-wrapper { max-width: 1150px; margin: 0 auto; }
 
-  /* ── Sync Status Bar ── */
+  /* ── Sync Bar ── */
   .sync-bar {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
+    gap: 10px;
+    padding: 8px 16px;
     background: #fff;
     border-radius: 8px;
     margin-bottom: 12px;
     font-size: 12px;
     color: #666;
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    flex-wrap: wrap;
-    gap: 10px;
   }
   .sync-dot {
     width: 8px; height: 8px;
@@ -41,19 +39,6 @@
   .sync-dot.synced  { background: #22c55e; }
   .sync-dot.error   { background: #ef4444; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-  .sync-text { flex: 1; }
-  .setup-btn {
-    padding: 5px 12px;
-    border-radius: 6px;
-    border: 1.5px solid #ddd;
-    background: #fff;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    color: #555;
-    transition: all 0.15s;
-  }
-  .setup-btn:hover { border-color: #1a73e8; color: #1a73e8; }
 
   /* ── Header ── */
   .calendar-header {
@@ -73,29 +58,21 @@
 
   .header-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 
-  /* Save button */
   .save-btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 18px;
-    border-radius: 9px;
-    border: none;
-    background: #1a73e8;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 9px; border: none;
+    background: #1a73e8; color: #fff;
+    font-size: 13px; font-weight: 700; cursor: pointer;
     transition: all 0.2s;
     box-shadow: 0 2px 8px rgba(26,115,232,0.3);
     white-space: nowrap;
   }
-  .save-btn:hover { background: #1557b0; box-shadow: 0 4px 12px rgba(26,115,232,0.4); transform: translateY(-1px); }
+  .save-btn:hover { background: #1557b0; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,115,232,0.4); }
   .save-btn:active { transform: translateY(0); }
   .save-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; transform: none; }
   .save-btn.saved { background: #22c55e; }
 
-  /* Summary Dashboard */
+  /* Summary */
   .summary-dashboard { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
   .summary-card { padding: 10px 18px; border-radius: 10px; text-align: center; min-width: 90px; }
   .summary-card.total { background: #e8f0fe; border: 1px solid #d2e3fc; }
@@ -123,15 +100,10 @@
 
   /* ── Day Cells ── */
   .calendar-day {
-    background: #fff;
-    border: 2px solid #eee;
-    border-radius: 10px;
-    min-height: 130px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    transition: all 0.2s;
-    position: relative;
+    background: #fff; border: 2px solid #eee; border-radius: 10px;
+    min-height: 130px; padding: 8px;
+    display: flex; flex-direction: column;
+    transition: all 0.2s; position: relative;
   }
   .calendar-day:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.08); border-color: #ddd; }
   .calendar-day.drag-over { border-color: #1a73e8; background: #f0f7ff; box-shadow: 0 0 0 3px rgba(26,115,232,0.15); }
@@ -151,18 +123,11 @@
   /* ── Schedule Items ── */
   .item-list { display: flex; flex-direction: column; gap: 5px; flex-grow: 1; }
   .schedule-item {
-    padding: 5px 7px;
-    border-radius: 6px;
-    font-size: 10.5px;
-    line-height: 1.4;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    cursor: grab;
-    position: relative;
+    padding: 5px 7px; border-radius: 6px; font-size: 10.5px; line-height: 1.4;
+    display: flex; flex-direction: column; gap: 2px;
+    cursor: grab; position: relative;
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    transition: all 0.15s;
-    user-select: none;
+    transition: all 0.15s; user-select: none;
   }
   .schedule-item:active  { cursor: grabbing; opacity: 0.8; }
   .schedule-item.dragging { opacity: 0.4; }
@@ -182,15 +147,12 @@
   .schedule-item:hover .item-actions { opacity: 1; }
   .item-action-btn { border: none; background: rgba(0,0,0,0.08); border-radius: 3px; padding: 2px 5px; font-size: 9px; cursor: pointer; font-weight: 600; color: inherit; transition: background 0.1s; }
   .item-action-btn:hover { background: rgba(0,0,0,0.15); }
-  .item-action-btn.delete-btn { color: #c62828; }
 
-  /* Completion Button */
   .complete-btn { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; transition: all 0.2s; z-index: 2; }
   .complete-btn.pending { background: rgba(52,199,89,0.2); color: rgba(52,199,89,0.8); border: 1.5px solid rgba(52,199,89,0.4); }
   .complete-btn.pending:hover { background: rgba(52,199,89,0.4); }
   .complete-btn.done { background: #22c55e; color: #fff; border: 1.5px solid #16a34a; box-shadow: 0 1px 4px rgba(34,197,94,0.4); }
 
-  /* Drag ghost */
   .drag-ghost { position: fixed; pointer-events: none; z-index: 9999; opacity: 0.9; transform: rotate(3deg) scale(1.05); box-shadow: 0 8px 24px rgba(0,0,0,0.2); border-radius: 6px; padding: 5px 7px; font-size: 10.5px; font-weight: 600; max-width: 160px; }
 
   /* ── Modals ── */
@@ -203,45 +165,23 @@
   .modal input:focus, .modal select:focus { border-color: #1a73e8; }
   .modal-actions { display: flex; gap: 10px; margin-top: 22px; justify-content: flex-end; }
   .modal-btn { padding: 9px 20px; border-radius: 8px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
-  .modal-btn.cancel     { background: #f1f3f5; color: #555; }
+  .modal-btn.cancel { background: #f1f3f5; color: #555; }
   .modal-btn.cancel:hover { background: #e9ecef; }
-  .modal-btn.save       { background: #1a73e8; color: #fff; }
-  .modal-btn.save:hover { background: #1557b0; }
-  .modal-btn.delete-red { background: #ffebee; color: #c62828; }
-  .modal-btn.delete-red:hover { background: #ffcdd2; }
+  .modal-btn.primary { background: #1a73e8; color: #fff; }
+  .modal-btn.primary:hover { background: #1557b0; }
+  .modal-btn.danger { background: #ffebee; color: #c62828; }
+  .modal-btn.danger:hover { background: #ffcdd2; }
+  .modal-btn.confirm-del { background: #ef4444; color: #fff; }
+  .modal-btn.confirm-del:hover { background: #dc2626; }
 
-  /* Confirm delete modal */
   .confirm-modal { text-align: center; }
-  .confirm-modal h2 { color: #c62828; }
-  .confirm-modal p  { color: #555; font-size: 14px; margin: 0 0 4px; }
-  .confirm-modal .item-preview { font-size: 12px; color: #888; margin: 12px 0; padding: 10px 14px; background: #f8f8f8; border-radius: 8px; }
-  .confirm-actions { justify-content: center !important; }
-  .modal-btn.confirm-delete { background: #ef4444; color: #fff; }
-  .modal-btn.confirm-delete:hover { background: #dc2626; }
-
-  /* Setup modal */
-  .setup-modal p { font-size: 13px; color: #555; line-height: 1.6; margin: 0 0 8px; }
-  .setup-modal code { background: #f1f3f5; padding: 2px 6px; border-radius: 4px; font-size: 12px; color: #333; }
-  .setup-modal .step { display: flex; gap: 10px; margin: 10px 0; align-items: flex-start; }
-  .setup-modal .step-num { background: #1a73e8; color: #fff; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .confirm-modal h2 { color: #c62828; margin-bottom: 8px; }
+  .confirm-modal p { color: #555; font-size: 14px; margin: 0; }
+  .confirm-modal .item-preview { font-size: 12px; color: #888; margin: 14px 0; padding: 10px 14px; background: #f8f8f8; border-radius: 8px; text-align: left; }
+  .confirm-modal .modal-actions { justify-content: center; }
 
   /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 28px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: #1a1a1a;
-    color: #fff;
-    padding: 10px 22px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    z-index: 9999;
-    transition: transform 0.3s ease;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    white-space: nowrap;
-  }
+  .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px); background: #1a1a1a; color: #fff; padding: 10px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 9999; transition: transform 0.3s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.2); white-space: nowrap; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.success { background: #166534; }
   .toast.error   { background: #991b1b; }
@@ -253,9 +193,8 @@
 
   <!-- Sync Status Bar -->
   <div class="sync-bar">
-    <div class="sync-dot" id="syncDot"></div>
-    <span class="sync-text" id="syncText">Not connected — changes are local only</span>
-    <button class="setup-btn" id="openSetupBtn">⚙ Connect Firebase</button>
+    <div class="sync-dot syncing" id="syncDot"></div>
+    <span id="syncText">Connecting to Firebase...</span>
   </div>
 
   <!-- Header -->
@@ -266,7 +205,7 @@
     </div>
     <div class="header-right">
       <button class="save-btn" id="saveBtn" onclick="saveToFirebase()">
-        <span>💾</span> Save &amp; Sync
+        💾 Save &amp; Sync
       </button>
       <div class="summary-dashboard">
         <div class="summary-card total">
@@ -298,7 +237,7 @@
 
 </div>
 
-<!-- ── Edit / Add Modal ── -->
+<!-- Edit / Add Modal -->
 <div class="modal-overlay hidden" id="modalOverlay">
   <div class="modal">
     <h2 id="modalTitle">Edit Content</h2>
@@ -312,48 +251,22 @@
     <label>Publish Time</label>
     <input type="text" id="modalTime" placeholder="e.g. 09:00 AM" />
     <div class="modal-actions">
-      <button class="modal-btn delete-red hidden" id="modalDelete">Delete</button>
+      <button class="modal-btn danger hidden" id="modalDelete">Delete</button>
       <button class="modal-btn cancel" id="modalCancel">Cancel</button>
-      <button class="modal-btn save" id="modalSave">Save</button>
+      <button class="modal-btn primary" id="modalSave">Save</button>
     </div>
   </div>
 </div>
 
-<!-- ── Confirm Delete Modal ── -->
+<!-- Confirm Delete Modal -->
 <div class="modal-overlay hidden" id="confirmOverlay">
   <div class="modal confirm-modal">
-    <h2>🗑 Delete Content?</h2>
+    <h2>Delete Content?</h2>
     <p>This action cannot be undone.</p>
-    <div class="item-preview" id="confirmItemPreview"></div>
-    <div class="modal-actions confirm-actions">
-      <button class="modal-btn cancel" id="confirmCancel">Cancel</button>
-      <button class="modal-btn confirm-delete" id="confirmDelete">Yes, Delete</button>
-    </div>
-  </div>
-</div>
-
-<!-- ── Firebase Setup Modal ── -->
-<div class="modal-overlay hidden" id="setupOverlay">
-  <div class="modal setup-modal">
-    <h2>⚙ Connect Firebase</h2>
-    <p>Paste your Firebase Realtime Database URL to enable real-time sync across all viewers.</p>
-    <div class="step">
-      <div class="step-num">1</div>
-      <div>Go to <strong>console.firebase.google.com</strong> → Create project → Realtime Database → Start in test mode</div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div>Copy your database URL (looks like: <code>https://your-app-default-rtdb.firebaseio.com</code>)</div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div>Paste it below and click Connect</div>
-    </div>
-    <label>Firebase Database URL</label>
-    <input type="text" id="firebaseUrlInput" placeholder="https://your-app-default-rtdb.firebaseio.com" />
+    <div class="item-preview" id="confirmPreview"></div>
     <div class="modal-actions">
-      <button class="modal-btn cancel" id="setupCancel">Cancel</button>
-      <button class="modal-btn save" id="setupConnect">Connect</button>
+      <button class="modal-btn cancel" id="confirmCancel">Cancel</button>
+      <button class="modal-btn confirm-del" id="confirmDelete">Yes, Delete</button>
     </div>
   </div>
 </div>
@@ -361,16 +274,26 @@
 <!-- Toast -->
 <div class="toast" id="toast"></div>
 
+<!-- Firebase SDK (compat version — works without build tools) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
 <script>
-// ── Config & State ─────────────────────────────────────────────────────
-let FIREBASE_URL = localStorage.getItem('fb_url') || '';
+// ── Firebase Config (hardcoded) ────────────────────────────────────────
+const firebaseConfig = {
+  databaseURL: "https://da-influencer-default-rtdb.asia-southeast1.firebasedatabase.app"
+};
+firebase.initializeApp(firebaseConfig);
+const db  = firebase.database();
+const REF = db.ref('calendar_aug2026');
+
+// ── State ──────────────────────────────────────────────────────────────
 let calendarData = {};
-let idCounter = 1;
-let hasUnsavedChanges = false;
-let isConnected = false;
+let idCounter    = 1;
+let hasUnsaved   = false;
 
 const TODAY = new Date(2026, 6, 23); // July 23, 2026
-const MONTH = 7; // August
+const MONTH = 7;                      // August
 
 const DEFAULT_DATA = [
   { day: 7,  platform:'yt', content:'Macie 3',        time:'09:00 AM' },
@@ -401,7 +324,7 @@ const DEFAULT_DATA = [
 
 function makeId() { return 'item-' + (idCounter++) + '-' + Date.now(); }
 
-function loadDefaultData() {
+function loadDefaults() {
   calendarData = {};
   DEFAULT_DATA.forEach(r => {
     if (!calendarData[r.day]) calendarData[r.day] = [];
@@ -409,98 +332,62 @@ function loadDefaultData() {
   });
 }
 
-// ── Firebase REST API ──────────────────────────────────────────────────
-function fbPath() {
-  return FIREBASE_URL.replace(/\/$/, '') + '/calendar_aug2026.json';
-}
-
-async function loadFromFirebase() {
-  if (!FIREBASE_URL) return false;
+// ── Firebase: Real-time listener ───────────────────────────────────────
+function startListening() {
   setSyncStatus('syncing', 'Connecting to Firebase...');
-  try {
-    const res = await fetch(fbPath());
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
+
+  REF.on('value', snapshot => {
+    const data = snapshot.val();
     if (data && typeof data === 'object' && Object.keys(data).length > 0) {
-      // Convert numeric string keys back to numbers
+      // Normalise: Firebase may convert array keys
       calendarData = {};
       Object.entries(data).forEach(([k, v]) => {
-        calendarData[parseInt(k)] = Array.isArray(v) ? v : Object.values(v);
+        const day = parseInt(k);
+        if (!isNaN(day)) {
+          calendarData[day] = Array.isArray(v) ? v : Object.values(v);
+        }
       });
-      setSyncStatus('synced', 'Synced — last loaded ' + new Date().toLocaleTimeString());
-      isConnected = true;
-      return true;
+      setSyncStatus('synced', 'Live — changes update for everyone in real-time');
     } else {
-      // DB is empty, save defaults
-      setSyncStatus('syncing', 'Initializing database...');
-      loadDefaultData();
-      await saveToFirebase(true);
-      return true;
+      // DB empty → push defaults
+      loadDefaults();
+      REF.set(calendarData).then(() => {
+        setSyncStatus('synced', 'Live — changes update for everyone in real-time');
+      });
     }
-  } catch(e) {
-    setSyncStatus('error', 'Connection failed — working offline');
-    console.error('Firebase load error:', e);
-    loadDefaultData();
-    return false;
-  }
+    buildCalendar();
+  }, error => {
+    setSyncStatus('error', 'Connection failed: ' + error.message + ' — check Firebase Rules (set read/write to true)');
+    loadDefaults();
+    buildCalendar();
+  });
 }
 
-async function saveToFirebase(silent = false) {
+// ── Firebase: Save ─────────────────────────────────────────────────────
+async function saveToFirebase() {
   const btn = document.getElementById('saveBtn');
-  if (!FIREBASE_URL) {
-    showToast('Not connected. Click "Connect Firebase" to enable sync.', 'error');
-    return;
-  }
   btn.disabled = true;
-  btn.innerHTML = '<span>⏳</span> Saving...';
-  setSyncStatus('syncing', 'Saving changes...');
+  btn.textContent = '⏳ Saving...';
+  setSyncStatus('syncing', 'Saving...');
   try {
-    const res = await fetch(fbPath(), {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(calendarData)
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    hasUnsavedChanges = false;
-    setSyncStatus('synced', 'Saved at ' + new Date().toLocaleTimeString());
-    btn.innerHTML = '<span>✓</span> Saved!';
+    await REF.set(calendarData);
+    hasUnsaved = false;
+    setSyncStatus('synced', 'Saved at ' + new Date().toLocaleTimeString() + ' — all viewers updated');
+    btn.textContent = '✓ Saved!';
     btn.classList.add('saved');
-    if (!silent) showToast('Changes saved and synced for all viewers!', 'success');
+    showToast('Saved! All viewers will see your changes.', 'success');
     setTimeout(() => {
-      btn.innerHTML = '<span>💾</span> Save & Sync';
+      btn.textContent = '💾 Save & Sync';
       btn.classList.remove('saved');
       btn.disabled = false;
-    }, 2000);
+    }, 2500);
   } catch(e) {
-    setSyncStatus('error', 'Save failed — check Firebase URL');
-    btn.innerHTML = '<span>💾</span> Save & Sync';
+    setSyncStatus('error', 'Save failed: ' + e.message);
+    btn.textContent = '💾 Save & Sync';
     btn.disabled = false;
-    showToast('Save failed. Check your Firebase connection.', 'error');
-    console.error('Firebase save error:', e);
+    showToast('Save failed — check Firebase Rules', 'error');
   }
 }
-
-// Auto-reload every 30 seconds if connected
-setInterval(async () => {
-  if (!isConnected || hasUnsavedChanges) return;
-  try {
-    const res = await fetch(fbPath());
-    if (!res.ok) return;
-    const data = await res.json();
-    if (data && typeof data === 'object') {
-      const remote = JSON.stringify(data);
-      const local  = JSON.stringify(calendarData);
-      if (remote !== local) {
-        calendarData = {};
-        Object.entries(data).forEach(([k, v]) => {
-          calendarData[parseInt(k)] = Array.isArray(v) ? v : Object.values(v);
-        });
-        buildCalendar();
-        setSyncStatus('synced', 'Auto-refreshed at ' + new Date().toLocaleTimeString());
-      }
-    }
-  } catch(e) {}
-}, 30000);
 
 function setSyncStatus(state, text) {
   const dot = document.getElementById('syncDot');
@@ -509,31 +396,36 @@ function setSyncStatus(state, text) {
   txt.textContent = text;
 }
 
+function markUnsaved() {
+  hasUnsaved = true;
+  setSyncStatus('syncing', 'Unsaved changes — click Save & Sync to share');
+}
+
 // ── Build Calendar ─────────────────────────────────────────────────────
 function buildCalendar() {
   const grid = document.getElementById('calendarGrid');
   grid.querySelectorAll('.calendar-day').forEach(e => e.remove());
 
-  const firstDayIndex = 6; // Aug 1, 2026 = Saturday
+  const firstDay   = 6; // Aug 1, 2026 = Saturday
   const daysInMonth = 31;
 
-  for (let i = 0; i < firstDayIndex; i++) {
-    const empty = document.createElement('div');
-    empty.className = 'calendar-day empty-day';
-    grid.appendChild(empty);
+  for (let i = 0; i < firstDay; i++) {
+    const el = document.createElement('div');
+    el.className = 'calendar-day empty-day';
+    grid.appendChild(el);
   }
 
   for (let d = 1; d <= daysInMonth; d++) {
-    const dayIndex = (firstDayIndex + d - 1) % 7;
-    const dayDate  = new Date(2026, MONTH, d);
-    const isPast   = dayDate < new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
-    const isToday  = dayDate.toDateString() === TODAY.toDateString();
+    const dayIdx  = (firstDay + d - 1) % 7;
+    const dayDate = new Date(2026, MONTH, d);
+    const isPast  = dayDate < new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+    const isToday = dayDate.toDateString() === TODAY.toDateString();
 
     const cell = document.createElement('div');
     cell.className = 'calendar-day';
     cell.dataset.day = d;
-    if (dayIndex === 0) cell.classList.add('sunday');
-    if (dayIndex === 6) cell.classList.add('saturday');
+    if (dayIdx === 0) cell.classList.add('sunday');
+    if (dayIdx === 6) cell.classList.add('saturday');
     if (isPast)  cell.classList.add('past-day');
     if (isToday) cell.classList.add('today');
 
@@ -564,13 +456,13 @@ function buildCalendar() {
     renderDayItems(d);
   }
 
-  const totalCells = firstDayIndex + daysInMonth;
-  const rem = totalCells % 7;
+  const total = firstDay + daysInMonth;
+  const rem   = total % 7;
   if (rem !== 0) {
     for (let i = 0; i < (7 - rem); i++) {
-      const empty = document.createElement('div');
-      empty.className = 'calendar-day empty-day';
-      grid.appendChild(empty);
+      const el = document.createElement('div');
+      el.className = 'calendar-day empty-day';
+      grid.appendChild(el);
     }
   }
   updateCounts();
@@ -588,7 +480,7 @@ function renderDayItems(day) {
   items.forEach(item => {
     const el = document.createElement('div');
     el.className = `schedule-item ${item.platform === 'yt' ? 'yt-item' : 'ig-item'}${item.completed ? ' completed' : ''}`;
-    el.draggable = true;
+    el.draggable  = true;
     el.dataset.id  = item.id;
     el.dataset.day = day;
 
@@ -607,9 +499,9 @@ function renderDayItems(day) {
     if (isPast) {
       const btn = document.createElement('button');
       btn.className = `complete-btn ${item.completed ? 'done' : 'pending'}`;
-      btn.title = item.completed ? 'Completed (click to undo)' : 'Mark as complete';
+      btn.title     = item.completed ? 'Completed (click to undo)' : 'Mark as complete';
       btn.innerHTML = '✓';
-      btn.addEventListener('click', (e) => {
+      btn.addEventListener('click', e => {
         e.stopPropagation();
         item.completed = !item.completed;
         markUnsaved();
@@ -619,26 +511,19 @@ function renderDayItems(day) {
       el.appendChild(btn);
     }
 
-    el.querySelector('.edit-btn').addEventListener('click', (e) => {
+    el.querySelector('.edit-btn').addEventListener('click', e => {
       e.stopPropagation();
       openModal(item, day);
     });
-
-    el.querySelector('.delete-btn').addEventListener('click', (e) => {
+    el.querySelector('.delete-btn').addEventListener('click', e => {
       e.stopPropagation();
       openConfirmDelete(item, day);
     });
 
     el.addEventListener('dragstart', onDragStart);
     el.addEventListener('dragend',   onDragEnd);
-
     itemList.appendChild(el);
   });
-}
-
-function markUnsaved() {
-  hasUnsavedChanges = true;
-  if (isConnected) setSyncStatus('syncing', 'Unsaved changes — click Save & Sync');
 }
 
 // ── Counts ─────────────────────────────────────────────────────────────
@@ -646,10 +531,7 @@ function updateCounts() {
   let total = 0, yt = 0, ig = 0;
   Object.values(calendarData).forEach(items => {
     items.forEach(item => {
-      if (!item.completed) {
-        total++;
-        if (item.platform === 'yt') yt++; else ig++;
-      }
+      if (!item.completed) { total++; item.platform === 'yt' ? yt++ : ig++; }
     });
   });
   document.getElementById('count-total').textContent = total;
@@ -657,36 +539,34 @@ function updateCounts() {
   document.getElementById('count-ig').textContent    = ig;
 }
 
-// ── Edit/Add Modal ─────────────────────────────────────────────────────
+// ── Edit / Add Modal ───────────────────────────────────────────────────
 let modalMode = null, modalItem = null, modalDay = null;
 
 function openModal(item, day) {
   modalDay = day;
-  const overlay = document.getElementById('modalOverlay');
-  overlay.classList.remove('hidden');
-
+  document.getElementById('modalOverlay').classList.remove('hidden');
   if (item) {
     modalMode = 'edit'; modalItem = item;
-    document.getElementById('modalTitle').textContent = 'Edit Content';
-    document.getElementById('modalPlatform').value    = item.platform;
-    document.getElementById('modalContent').value     = item.content;
-    document.getElementById('modalTime').value        = item.time;
+    document.getElementById('modalTitle').textContent    = 'Edit Content';
+    document.getElementById('modalPlatform').value       = item.platform;
+    document.getElementById('modalContent').value        = item.content;
+    document.getElementById('modalTime').value           = item.time;
     document.getElementById('modalDelete').classList.remove('hidden');
   } else {
     modalMode = 'add'; modalItem = null;
-    document.getElementById('modalTitle').textContent = 'Add Content';
-    document.getElementById('modalPlatform').value    = 'ig';
-    document.getElementById('modalContent').value     = '';
-    document.getElementById('modalTime').value        = '09:00 AM';
+    document.getElementById('modalTitle').textContent    = 'Add Content';
+    document.getElementById('modalPlatform').value       = 'ig';
+    document.getElementById('modalContent').value        = '';
+    document.getElementById('modalTime').value           = '09:00 AM';
     document.getElementById('modalDelete').classList.add('hidden');
   }
-  document.getElementById('modalContent').focus();
+  setTimeout(() => document.getElementById('modalContent').focus(), 50);
 }
 
 function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
 
 document.getElementById('modalCancel').addEventListener('click', closeModal);
-document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
 
 document.getElementById('modalSave').addEventListener('click', () => {
   const platform = document.getElementById('modalPlatform').value;
@@ -697,7 +577,7 @@ document.getElementById('modalSave').addEventListener('click', () => {
     modalItem.platform = platform;
     modalItem.content  = content;
     modalItem.time     = time;
-  } else if (modalMode === 'add') {
+  } else {
     if (!calendarData[modalDay]) calendarData[modalDay] = [];
     calendarData[modalDay].push({ id: makeId(), platform, content, time, completed: false });
   }
@@ -707,77 +587,42 @@ document.getElementById('modalSave').addEventListener('click', () => {
   closeModal();
 });
 
-// Delete from edit modal → open confirm
 document.getElementById('modalDelete').addEventListener('click', () => {
-  if (modalItem) {
-    closeModal();
-    openConfirmDelete(modalItem, modalDay);
-  }
+  if (modalItem) { closeModal(); openConfirmDelete(modalItem, modalDay); }
 });
 
-document.getElementById('modalContent').addEventListener('keydown', (e) => {
+document.getElementById('modalContent').addEventListener('keydown', e => {
   if (e.key === 'Enter') document.getElementById('modalSave').click();
 });
 
-// ── Confirm Delete Modal ────────────────────────────────────────────────
-let pendingDeleteId  = null;
-let pendingDeleteDay = null;
+// ── Confirm Delete Modal ───────────────────────────────────────────────
+let pendingId = null, pendingDay = null;
 
 function openConfirmDelete(item, day) {
-  pendingDeleteId  = item.id;
-  pendingDeleteDay = day;
-  document.getElementById('confirmItemPreview').textContent =
-    `[${item.platform.toUpperCase()}] ${item.content} — ${item.time}`;
+  pendingId  = item.id;
+  pendingDay = day;
+  document.getElementById('confirmPreview').textContent =
+    `[${item.platform.toUpperCase()}]  ${item.content}  —  ${item.time}`;
   document.getElementById('confirmOverlay').classList.remove('hidden');
 }
 
 function closeConfirm() { document.getElementById('confirmOverlay').classList.add('hidden'); }
 
 document.getElementById('confirmCancel').addEventListener('click', closeConfirm);
-document.getElementById('confirmOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeConfirm(); });
+document.getElementById('confirmOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeConfirm(); });
 
 document.getElementById('confirmDelete').addEventListener('click', () => {
-  if (pendingDeleteId) {
-    calendarData[pendingDeleteDay] = (calendarData[pendingDeleteDay] || []).filter(i => i.id !== pendingDeleteId);
-    markUnsaved();
-    renderDayItems(pendingDeleteDay);
-    updateCounts();
-    pendingDeleteId = pendingDeleteDay = null;
-    closeConfirm();
-    showToast('Content deleted');
-  }
+  if (!pendingId) return;
+  calendarData[pendingDay] = (calendarData[pendingDay] || []).filter(i => i.id !== pendingId);
+  markUnsaved();
+  renderDayItems(pendingDay);
+  updateCounts();
+  pendingId = pendingDay = null;
+  closeConfirm();
+  showToast('Content deleted.');
 });
 
-// ── Firebase Setup Modal ───────────────────────────────────────────────
-document.getElementById('openSetupBtn').addEventListener('click', () => {
-  document.getElementById('firebaseUrlInput').value = FIREBASE_URL;
-  document.getElementById('setupOverlay').classList.remove('hidden');
-});
-document.getElementById('setupCancel').addEventListener('click', () => {
-  document.getElementById('setupOverlay').classList.add('hidden');
-});
-document.getElementById('setupOverlay').addEventListener('click', (e) => {
-  if (e.target === e.currentTarget) document.getElementById('setupOverlay').classList.add('hidden');
-});
-
-document.getElementById('setupConnect').addEventListener('click', async () => {
-  const url = document.getElementById('firebaseUrlInput').value.trim().replace(/\/$/, '');
-  if (!url || !url.startsWith('https://')) {
-    showToast('Please enter a valid Firebase URL (starts with https://)', 'error');
-    return;
-  }
-  FIREBASE_URL = url;
-  localStorage.setItem('fb_url', FIREBASE_URL);
-  document.getElementById('setupOverlay').classList.add('hidden');
-  document.getElementById('openSetupBtn').textContent = '⚙ Reconnect';
-  const ok = await loadFromFirebase();
-  if (ok) {
-    buildCalendar();
-    showToast('Connected to Firebase!', 'success');
-  }
-});
-
-// ── Toast ───────────────────────────────────────────────────────────────
+// ── Toast ──────────────────────────────────────────────────────────────
 function showToast(msg, type = '') {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -787,14 +632,14 @@ function showToast(msg, type = '') {
   setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-// ── Drag & Drop ─────────────────────────────────────────────────────────
-let draggingId = null, draggingFromDay = null, ghostEl = null;
+// ── Drag & Drop ────────────────────────────────────────────────────────
+let dragId = null, dragFromDay = null, ghostEl = null;
 
 function onDragStart(e) {
-  draggingId      = e.currentTarget.dataset.id;
-  draggingFromDay = parseInt(e.currentTarget.dataset.day);
+  dragId      = e.currentTarget.dataset.id;
+  dragFromDay = parseInt(e.currentTarget.dataset.day);
   e.currentTarget.classList.add('dragging');
-  const item = findItem(draggingId);
+  const item = findItem(dragId);
   if (item) {
     ghostEl = document.createElement('div');
     ghostEl.className = `drag-ghost ${item.platform === 'yt' ? 'yt-item' : 'ig-item'}`;
@@ -804,51 +649,43 @@ function onDragStart(e) {
   }
   e.dataTransfer.effectAllowed = 'move';
 }
-
 function onDragEnd(e) {
   e.currentTarget.classList.remove('dragging');
   document.querySelectorAll('.calendar-day').forEach(c => c.classList.remove('drag-over'));
   if (ghostEl) { ghostEl.remove(); ghostEl = null; }
 }
-
-document.addEventListener('dragover', (e) => {
+document.addEventListener('dragover', e => {
   if (ghostEl) { ghostEl.style.left = (e.clientX + 12) + 'px'; ghostEl.style.top = (e.clientY + 12) + 'px'; }
 });
-
 function onDragOver(e) {
   e.preventDefault();
   e.dataTransfer.dropEffect = 'move';
   if (!e.currentTarget.classList.contains('empty-day')) e.currentTarget.classList.add('drag-over');
 }
-
 function onDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
-
 function onDrop(e) {
   e.preventDefault();
   const cell = e.currentTarget;
   cell.classList.remove('drag-over');
-  const targetDay = parseInt(cell.dataset.day);
-  if (!draggingId || !targetDay || targetDay === draggingFromDay) return;
-
-  const item = findItem(draggingId);
+  const toDay = parseInt(cell.dataset.day);
+  if (!dragId || !toDay || toDay === dragFromDay) return;
+  const item = findItem(dragId);
   if (!item) return;
 
-  calendarData[draggingFromDay] = (calendarData[draggingFromDay] || []).filter(i => i.id !== draggingId);
-  if (!calendarData[targetDay]) calendarData[targetDay] = [];
-  calendarData[targetDay].push(item);
+  calendarData[dragFromDay] = (calendarData[dragFromDay] || []).filter(i => i.id !== dragId);
+  if (!calendarData[toDay]) calendarData[toDay] = [];
+  calendarData[toDay].push(item);
 
-  const targetDate = new Date(2026, MONTH, targetDay);
+  const targetDate = new Date(2026, MONTH, toDay);
   const todayDate  = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
   if (targetDate > todayDate) item.completed = false;
 
   markUnsaved();
-  renderDayItems(draggingFromDay);
-  renderDayItems(targetDay);
+  renderDayItems(dragFromDay);
+  renderDayItems(toDay);
   updateCounts();
-
-  draggingId = draggingFromDay = null;
+  dragId = dragFromDay = null;
 }
-
 function findItem(id) {
   for (const items of Object.values(calendarData)) {
     const found = items.find(i => i.id === id);
@@ -857,18 +694,8 @@ function findItem(id) {
   return null;
 }
 
-// ── Init ─────────────────────────────────────────────────────────────────
-(async () => {
-  if (FIREBASE_URL) {
-    document.getElementById('openSetupBtn').textContent = '⚙ Reconnect';
-    const ok = await loadFromFirebase();
-    if (!ok) loadDefaultData();
-  } else {
-    loadDefaultData();
-    setSyncStatus('', 'Not connected — click "Connect Firebase" to enable real-time sync');
-  }
-  buildCalendar();
-})();
+// ── Init ──────────────────────────────────────────────────────────────
+startListening();
 </script>
 </body>
 </html>
